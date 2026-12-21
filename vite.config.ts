@@ -124,49 +124,35 @@ export default defineConfig(({ command }) => ({
 
   build: {
     // ============================================
-    // CHUNKING MANUAL
-    // Dividir el bundle en pedazos más pequeños
-    // para que el navegador pueda cachearlos mejor
+    // CHUNKING MANUAL (solo librerías)
+    // Agrupa las librerías de node_modules en archivos con nombre fijo
+    // para que el navegador las guarde en caché entre versiones.
+    // El código propio (src/) NO se agrupa aquí: así cada página que el
+    // router carga con import() queda en su propio archivo y solo se
+    // descarga cuando el usuario entra a ella.
+    // Ojo: antes la regla era id.includes('vue'), que también atrapaba
+    // todas las páginas .vue y las metía en un solo archivo de 1,4 MB.
+    // Mediciones: docs/BITACORA.md (Paso 0.9).
     // ============================================
     rollupOptions: {
       output: {
-        // manualChunks: {
-        //   // Chunk 1: Vue + Vue Router (núcleo)
-        //   'vue-core': ['vue', 'vue-router', '@ionic/vue', '@ionic/vue-router'],
+        manualChunks(id: string) {
+          // Código propio: división automática por ruta
+          if (!id.includes('/node_modules/')) return undefined;
 
-        //   // Chunk 2: Pinia (estado global)
-        //   'pinia': ['pinia'],
+          // Ionic (componentes) e íconos
+          if (/\/node_modules\/(@ionic|ionicons)\//.test(id)) return 'ionic';
+          // Núcleo de Vue, router y Pinia
+          if (/\/node_modules\/(vue|@vue|vue-router|pinia)\//.test(id)) return 'vue-core';
+          // Gráficas: solo las usa la pestaña Finanzas
+          if (/\/node_modules\/(chart\.js|vue-chartjs|@kurkle)\//.test(id)) return 'charts';
+          // AWS Amplify (se retira en la Fase 1)
+          if (/\/node_modules\/(aws-amplify|@aws-amplify|@aws-sdk|@aws-crypto|@smithy)\//.test(id)) return 'aws';
+          // Utilidades de fecha
+          if (id.includes('/node_modules/date-fns/')) return 'date-utils';
 
-        //   // Chunk 3: Charts (solo se carga en el tab Finanzas)
-        //   'charts': ['chart.js'],
-
-        //   // Chunk 4: AWS Amplify (solo cuando se conecte)
-        //   'aws': ['aws-amplify'],
-
-        //   // Chunk 5: Utilidades de fecha
-        //   'date-utils': ['date-fns'],
-        // },
-        manualChunks(id) {
-          // Chunk 1: Vue + Vue Router (núcleo)
-          if (id.includes('vue') || id.includes('vue-router') || id.includes('@ionic/vue') || id.includes('@ionic/vue-router')) {
-            return 'vue-core';
-          }
-          // Chunk 2: Pinia (estado global)
-          if (id.includes('pinia')) {
-            return 'pinia';
-          }
-          // Chunk 3: Charts (solo se carga en el tab Finanzas)
-          if (id.includes('chart.js')) {
-            return 'charts';
-          }
-          // Chunk 4: AWS Amplify (solo cuando se conecte)
-          if (id.includes('aws-amplify')) {
-            return 'aws';
-          }
-          // Chunk 5: Utilidades de fecha
-          if (id.includes('date-fns')) {
-            return 'date-utils';
-          }
+          // Otras librerías: división automática
+          return undefined;
         },
       },
     },

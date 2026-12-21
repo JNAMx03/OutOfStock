@@ -109,3 +109,21 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 3. **`@vitejs/plugin-vue` 4** es viejo para Vite 8 (aviso `transformWithEsbuild is deprecated`). Actualizar a la versión actual.
 4. **Datos de navegadores desactualizados** (`caniuse-lite`, aviso de Browserslist al compilar): `npx update-browserslist-db@latest`.
 5. `src/.env.production` (archivo local tuyo) no lo usa nadie; puedes borrarlo.
+
+**Decisión del dueño (2026-12-20):** corregir ya los pendientes 1 y 2 (pasos 0.9 y 0.10) e ir subiendo los cambios a GitHub. La rama `fase-0-limpieza` se publicó en GitHub.
+
+### Paso 0.9 — Dividir el código en partes (rendimiento)
+- **Problema:** la regla `manualChunks` de `vite.config.ts` usaba `id.includes('vue')`. Todas las páginas son archivos `.vue`, así que **toda la app** terminaba en un solo archivo (`vue-core`, 1,4 MB) que se descargaba al abrir. Las gráficas (`chart.js`) también se descargaban al inicio aunque solo se usan en Finanzas.
+- **Qué se probó** (medido con el build de producción; "gzip" es lo que realmente viaja por internet):
+
+| Variante | Archivos al abrir | Carga inicial | Comprimido (gzip) |
+|---|---|---|---|
+| Antes | 5 | 1.780 KB | 440 KB |
+| A: sin `manualChunks` (todo automático) | 19 | 1.432 KB | 343 KB |
+| **B: agrupar solo librerías por nombre** ✅ | **4** | **1.435 KB** | **341 KB** |
+
+- **Elegida B:** misma reducción que A (−22 % de lo que se descarga) pero con 4 archivos en vez de 19 al abrir (menos peticiones, mejor con internet inestable) y nombres fijos para las librerías (`ionic`, `vue-core`, `charts`, `aws`), que el navegador guarda en caché entre versiones.
+- Ahora cada página está en su propio archivo y se descarga al entrar a ella; `charts` solo se descarga al abrir Finanzas.
+- **Probado en el navegador** (`vite preview`): login y registro cargan sin errores en consola, y se ve que cada página baja su propio archivo al navegar.
+- Lo que queda pesado: `ionic` (1,2 MB) es la librería de componentes de Ionic. Reducirla es otra investigación (ver pendientes). `aws` (137 KB) desaparece en la Fase 1.
+- Archivo local nuevo `.claude/launch.json` (configuración para que Claude levante `dev`/`preview`); está excluido de git en `.git/info/exclude`, no se sube.
