@@ -20,7 +20,7 @@
             <ion-toolbar>
                 <ion-searchbar 
                     v-model="searchQuery" 
-                    placeholder="Buscar por nombre, SKU o codigo de barras" 
+                    placeholder="Buscar por nombre, SKU o código de barras" 
                     @ionInput="handleSearch" 
                     :debounce="300"
                 ></ion-searchbar>
@@ -33,7 +33,7 @@
                 <ion-card v-if="outOfStockProducts.length > 0" color="danger" class="alert-card">
                     <ion-card-content>
                         <ion-icon :icon="alertCircleOutline"></ion-icon>
-                        <strong>{{ outOfStockProducts.length}}</strong> prodcuto(s) sin stock
+                        <strong>{{ outOfStockProducts.length}}</strong> producto(s) sin stock
                     </ion-card-content>
                 </ion-card>
 

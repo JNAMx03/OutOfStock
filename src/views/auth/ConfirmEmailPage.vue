@@ -12,9 +12,9 @@
             <div class="confirm-container">
                 <div class="icon-section">
                     <ion-icon :icon="mailOutline" class="mail-icon"></ion-icon>
-                    <h2>Revisa tu Eamil</h2>
+                    <h2>Revisa tu email</h2>
                     <p class="subtitle">
-                        Hemos enviado un codigo de confirmacion a:
+                        Hemos enviado un código de confirmación a:
                     </p>
                     <p class="email-display">{{ email }}</p>
                 </div>
@@ -24,7 +24,7 @@
                     <ion-card-content>
 
                         <ion-item lines="none" class="input-item">
-                            <ion-input label="Codigo de confirmación" label-placement="floating" type="text" v-model="confirmationCode" placeholder="123456" :maxlength='6' @keyup.enter="handleConfirm"></ion-input>
+                            <ion-input label="Código de confirmación" label-placement="floating" type="text" v-model="confirmationCode" placeholder="123456" :maxlength='6' @keyup.enter="handleConfirm"></ion-input>
                         </ion-item>
 
                         <!-- mensaje de error -->
@@ -40,14 +40,14 @@
 
                         <!-- reenviar codigo -->
                         <div class="resend-section">
-                            <p>¿No has recibido el codigo?</p>
+                            <p>¿No has recibido el código?</p>
                             <ion-button fill="clear" @click="handleResendCode" :disabled="isResending || resendCooldown > 0">
                                 <ion-spinner v-if="isResending" name="crescent" slot="start"></ion-spinner>
                                 <span v-if="resendCooldown > 0">
-                                    Reenviar codigo en {{ resendCooldown }}s
+                                    Reenviar código en {{ resendCooldown }}s
                                 </span>
                                 <span v-else>
-                                    Reenviar Codigo
+                                    Reenviar código
                                 </span>
                             </ion-button>
                         </div>
@@ -167,7 +167,7 @@
         errorMessage.value = '';
 
         if(!confirmationCode.value || confirmationCode.value.length < 6){
-            errorMessage.value = 'Por favor, ingresa un codigo de confirmacion valido';
+            errorMessage.value = 'Por favor, ingresa un código de confirmación válido';
             return;
         }
 
@@ -180,12 +180,12 @@
                 //email condirmado exitosamente
                 await showSuccessAlert();
             }else{
-                errorMessage.value = result.message || 'Codigo incorrecto';
+                errorMessage.value = result.message || 'Código incorrecto';
                 await showToast(errorMessage.value, 'danger');
             }
         }catch(error: any){
             console.error('Error al confirmar: ', error );
-            errorMessage.value = 'Error inesperado, Intenta de nuevo.';
+            errorMessage.value = 'Error inesperado. Intenta de nuevo.';
             await showToast(errorMessage.value, 'danger');
         }finally{
             isLoading.value = false;
@@ -204,16 +204,16 @@
             const result = await authStore.resendConfirmationCode(email.value);
 
             if(result.success){
-                await showToast('Codigo reenviado, revisa tu email.', 'success');
+                await showToast('Código reenviado. Revisa tu email.', 'success');
 
                 //iniciar cooldown de 60 segundos
                 startCooldown(60);
             }else{
-                await showToast(result.message || 'Error al reenviar codigo', 'danger');
+                await showToast(result.message || 'Error al reenviar el código', 'danger');
             }
         }catch (error:any){
             console.error('Error al reenviar codigo: ', error);
-            await showToast('Error al reenviar codigo', 'danger');
+            await showToast('Error al reenviar el código', 'danger');
         }finally{
             isResending.value = false;
         }

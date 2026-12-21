@@ -17,7 +17,7 @@
 - [x] 0.8 Verificación final: lint, tipos, tests y build sin errores
 - [x] 0.9 Dividir el build por página (carga inicial 440 → 341 KB comprimido)
 - [x] 0.10 Corregir 4 errores de cálculo, con pruebas (33 pruebas en total)
-- [ ] 0.11 Actualizar `@vitejs/plugin-vue` y datos de navegadores; corregir ortografía de la UI
+- [x] 0.11 Actualizar `@vitejs/plugin-vue` 6 y `vite-plugin-pwa` 2 (soporte Vite 8), quitar `plugin-legacy`, datos de navegadores; corregir ortografía de la UI (23 textos)
 - [ ] Revisión del dueño y unir la rama a `main`
 
 ## Fase 1 — Backend, cuentas y roles *(1–2 semanas)*

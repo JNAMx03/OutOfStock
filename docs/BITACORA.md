@@ -142,6 +142,42 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 - Decisión menor tomada por Claude (se puede cambiar): con costo $0 el margen se muestra como 0 % (no hay margen calculable). Al reescribir productos en la Fase 2 se puede mostrar "—" en su lugar.
 
 ### Otros hallazgos de esta sesión (para más adelante)
-- Errores de ortografía en pantallas de entrada: "invetario", "Iniciar Seión", "constraseña", "Unete", "Gestion", "Correo electronico". Corregir al revisar textos de la UI.
 - `ionic` pesa 1,2 MB (librería de componentes); investigar si se puede reducir.
-- Siguen pendientes del Paso 0.8: actualizar `@vitejs/plugin-vue` y los datos de navegadores (`update-browserslist-db`).
+- (Resueltos en el Paso 0.11: ortografía de la UI, plugin de Vue y datos de navegadores.)
+
+### Paso 0.11 — Dependencias al día y ortografía
+**Decisión del dueño:** hacer el 0.11 antes de unir la rama a `main`.
+
+**a) Dependencias de compilación**
+- Al intentar actualizar `@vitejs/plugin-vue`, npm se negó: había **tres** paquetes que no declaraban soporte para Vite 8 y solo funcionaban porque npm había sido forzado antes a ignorar los avisos.
+
+| Paquete | Antes | Ahora | Por qué |
+|---|---|---|---|
+| `@vitejs/plugin-vue` (compila los `.vue`) | 4.6.2 (pide Vite 4–5) | 6.1.2 | Soporta Vite 8; quita el aviso `transformWithEsbuild is deprecated` |
+| `vite-plugin-pwa` (genera la PWA y el service worker) | 1.2.0 (pide Vite ≤7) | 2.0.0 | Única versión con soporte oficial de Vite 8 |
+| `@vitejs/plugin-legacy` | 5.x (pide Vite 5) | **eliminado** | No se usaba: solo aparecía en una configuración vieja comentada al inicio de `vite.config.ts` (también se borró ese bloque) |
+
+- Antes de instalar se revisaron las notas de versión: ambas versiones nuevas piden Node 20.19 o superior (aquí: Node 24 ✅); `plugin-vue` 6 solo cambió opciones que no usamos; `vite-plugin-pwa` 2.0 no lista cambios en las opciones que usamos. Se verificó que el service worker se sigue generando.
+- Ahora `npm install` funciona **sin forzar** y sin conflictos.
+- Datos de navegadores (`caniuse-lite`) actualizados con `npx update-browserslist-db@latest`: "No target browser changes" (la app sigue soportando los mismos navegadores). Ya no sale el aviso al compilar.
+- Queda en `package.json` la dependencia `terser`, que no se usa (se minifica con esbuild). Inofensiva; se puede quitar más adelante.
+
+**b) Ortografía de la interfaz** — se revisaron con un script todos los textos visibles de las plantillas y los mensajes (toasts, alertas, errores). 23 correcciones en 7 archivos:
+
+| Pantalla | Corrección |
+|---|---|
+| Login | "Out Of Stock" → "OutOfStock" (×2), "Gestion" → "Gestión" |
+| Registro | "Unete Out Of Stock" → "Únete a OutOfStock", "invetario" → "inventario", "Correo electronico" → "electrónico", "constraseña" → "contraseña", "Iniciar Seión" → "Iniciar sesión", ejemplo "tu@rmail.com" → "tu@email.com" |
+| Confirmar email | "Revisa tu Eamil" → "Revisa tu email", "codigo/Codigo" → "código" (×9, incluidos los mensajes de error), "confirmacion valido" → "confirmación válido", "Error inesperado, Intenta" → "Error inesperado. Intenta" |
+| Olvidé contraseña | "Enviar Codigo" → "Enviar código" |
+| Inventario | "codigo de barras" → "código de barras", "prodcuto(s)" → "producto(s)" |
+| Formulario de tienda | "Proximamente diponible" → "Próximamente disponible", "Elimar Tienda" → "Eliminar Tienda" |
+| Mensajes de cuenta (`stores/auth.ts`) | "Regsitro exitoso" → "Registro exitoso", "exitosamente, Ya puedes" → "exitosamente. Ya puedes" |
+
+- No se tocaron comentarios del código ni nombres internos (ej. la clase CSS `subtittle`), solo lo que ve el usuario.
+- **Probado en el navegador** (build de producción): login y registro muestran los textos corregidos, sin errores en consola.
+- **Detalle observado:** al abrir la versión nueva, el navegador primero mostró la versión vieja guardada por el service worker de la PWA, que se actualiza en segundo plano. En el celular pasará igual: después de publicar una versión nueva, puede hacer falta cerrar y abrir la app una vez para verla.
+
+### Estado al cierre de la Fase 0
+- Rama `fase-0-limpieza`, todo subido a GitHub. `npm run lint` 0 errores · `npm test` 33/33 · `npm run build` sin avisos de dependencias.
+- Falta: revisión del dueño ("Cómo revisar", arriba) y unir a `main`.

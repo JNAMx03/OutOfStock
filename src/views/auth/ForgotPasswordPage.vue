@@ -27,7 +27,7 @@
 
                         <ion-button expand="block" @click="handleSendCode" :disabled="isLoading || !email" class="send-button">
                             <ion-spinner v-if="isLoading" name="crescent"></ion-spinner>
-                            <span v-else>Enviar Codigo</span>
+                            <span v-else>Enviar código</span>
                         </ion-button>
 
                         <div class="blank-link">

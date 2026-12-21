@@ -136,7 +136,7 @@ export const useAuthStore = defineStore('auth', () => {
             });
             return{
                 success: true,
-                message: 'Regsitro exitoso. Revisa tu email para confirmar tu cuenta'
+                message: 'Registro exitoso. Revisa tu email para confirmar tu cuenta'
             };
         }catch(error: any){
             console.error('Error en registro:', error);
@@ -175,7 +175,7 @@ export const useAuthStore = defineStore('auth', () => {
 
             return{
                 success: true,
-                message: 'Email confirmado exitosamente, Ya puedes iniciar sesión'
+                message: 'Email confirmado exitosamente. Ya puedes iniciar sesión'
             };
         }catch(error: any){
             console.error('Error en confirmación de email:', error);

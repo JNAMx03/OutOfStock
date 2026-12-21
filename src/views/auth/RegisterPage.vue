@@ -15,8 +15,8 @@
                 <!-- logo -->
                 <div class="logo-section">
                     <ion-icon :icon="personAddOutline" class="register-icon"></ion-icon>
-                    <h2>Unete Out Of Stock</h2>
-                    <p class="subtitle">Crea tu cuenta y comienza a gestionar tu invetario</p>
+                    <h2>Únete a OutOfStock</h2>
+                    <p class="subtitle">Crea tu cuenta y comienza a gestionar tu inventario</p>
                 </div>
 
                 <!-- formulario de registro -->
@@ -27,7 +27,7 @@
                         </ion-item>
 
                         <ion-item lines="none" class="input-item">
-                            <ion-input label="Correo electronico *" label-placement="floating" type="email" v-model="email" placeholder="tu@rmail.com"></ion-input>
+                            <ion-input label="Correo electrónico *" label-placement="floating" type="email" v-model="email" placeholder="tu@email.com"></ion-input>
                         </ion-item>
 
                         <ion-item lines="none" class="input-item">
@@ -35,7 +35,7 @@
                         </ion-item>
 
                         <ion-item lines="none" class="input-item">
-                            <ion-input label="Confirmar constraseña *" label-placement="floating" type="password" v-model="confirmPassword" placeholder="********" @keyup.enter="handleRegister"></ion-input>
+                            <ion-input label="Confirmar contraseña *" label-placement="floating" type="password" v-model="confirmPassword" placeholder="********" @keyup.enter="handleRegister"></ion-input>
                         </ion-item>
 
                         <div class="password-requirements" v-if="password">
@@ -86,7 +86,7 @@
                         <div class="login-section">
                             <p>¿Ya tienes cuenta?</p>
                             <ion-button fill="outline" expand="block" @clivk="goToLogin">
-                                Iniciar Seión
+                                Iniciar sesión
                             </ion-button>
                         </div>
                     </ion-card-content>

@@ -130,7 +130,7 @@
                         <ion-icon :icon="imageOutline" slot="start"></ion-icon>
                         <ion-label>
                             <h3>Logo de la tienda</h3>
-                            <p>Proximamente diponible</p>
+                            <p>Próximamente disponible</p>
                         </ion-label>
                     </ion-item>
                 </div>
@@ -345,7 +345,7 @@
         if(!props.store) return;
 
         const alert = await alertController.create({
-            header: 'Elimar Tienda',
+            header: 'Eliminar Tienda',
             message: `¿Estás seguro que deseas eliminar la tienda "${props.store.name}"? Esta acción no se puede deshacer.`,
             buttons: [
                 {

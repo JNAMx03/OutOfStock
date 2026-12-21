@@ -5,8 +5,8 @@
                 <!-- logo o nombre -->
                 <div class="logo-section">
                     <ion-icon :icon="cubeOutline" class="app-icon"></ion-icon>
-                    <h1>Out Of Stock</h1>
-                    <p class="subtittle">Gestion integral de inventarios</p>
+                    <h1>OutOfStock</h1>
+                    <p class="subtittle">Gestión integral de inventarios</p>
                 </div>
 
                 <ion-card class="login-card">
@@ -57,7 +57,7 @@
 
                 <!-- footer con version ?? -->
                 <div class="footer">
-                <p><small>v1.0.0 - Out Of Stock</small></p>
+                <p><small>v1.0.0 - OutOfStock</small></p>
                 </div>
             </div>
         </ion-content>
