@@ -178,6 +178,13 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 - **Probado en el navegador** (build de producción): login y registro muestran los textos corregidos, sin errores en consola.
 - **Detalle observado:** al abrir la versión nueva, el navegador primero mostró la versión vieja guardada por el service worker de la PWA, que se actualiza en segundo plano. En el celular pasará igual: después de publicar una versión nueva, puede hacer falta cerrar y abrir la app una vez para verla.
 
+### 2026-12-21 — Diagnóstico: no se puede iniciar sesión ni registrarse
+- **Síntoma (reportado por el dueño):** al revisar la Fase 0, el login falla y crear un usuario da error.
+- **¿Lo causó la Fase 0?** No. Entre `main` y la rama, la lógica de `stores/auth.ts` y de las páginas de login/registro no cambió (solo textos), y `src/aws-exports.d.js` (la configuración de Cognito) tampoco.
+- **Causa encontrada:** el *user pool* de Cognito configurado (`us-east-1_UJ6agNnkc`) **ya no existe en AWS**. Prueba: su dirección pública de configuración (`/.well-known/openid-configuration` y `/.well-known/jwks.json`) responde 404, exactamente igual que un ID inventado (`us-east-1_XXXXXXXXX`); un pool existente responde 200 con su configuración. Posibles motivos: se borraron los recursos de Amplify/AWS, se eliminó el entorno de Amplify, o un problema con la cuenta de AWS.
+- **Error adicional que lo escondía (existía desde antes):** `stores/auth.ts` revisa `error.code`, pero Amplify v6 pone el tipo de error en `error.name`. Por eso la app siempre mostraba el mensaje genérico y nunca el motivo real. Se corrige al rehacer el login (Fase 1).
+- No se intentó iniciar sesión ni crear cuentas contra AWS desde Claude; el diagnóstico se hizo solo con las direcciones públicas del pool.
+
 ### Estado al cierre de la Fase 0
 - Rama `fase-0-limpieza`, todo subido a GitHub. `npm run lint` 0 errores · `npm test` 33/33 · `npm run build` sin avisos de dependencias.
 - Falta: revisión del dueño ("Cómo revisar", arriba) y unir a `main`.
