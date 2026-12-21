@@ -15,8 +15,10 @@
 - [x] 0.6 Logs: no enviar `console.log` a producción; corregir `drop_console`
 - [x] 0.7 Interruptores de funciones (`src/config/features.ts`): ocultar multi-tienda e invitaciones
 - [x] 0.8 Verificación final: lint, tipos, tests y build sin errores
+- [x] 0.9 Dividir el build por página (carga inicial 440 → 341 KB comprimido)
+- [x] 0.10 Corregir 4 errores de cálculo, con pruebas (33 pruebas en total)
+- [ ] 0.11 Actualizar `@vitejs/plugin-vue` y datos de navegadores; corregir ortografía de la UI
 - [ ] Revisión del dueño y unir la rama a `main`
-- [ ] Decidir los pendientes encontrados (ver BITACORA, "Pendientes encontrados para discutir")
 
 ## Fase 1 — Backend, cuentas y roles *(1–2 semanas)*
 - [ ] Crear proyecto en Supabase y `.env.local` con URL + anon key

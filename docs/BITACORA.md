@@ -127,3 +127,21 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 - **Probado en el navegador** (`vite preview`): login y registro cargan sin errores en consola, y se ve que cada página baja su propio archivo al navegar.
 - Lo que queda pesado: `ionic` (1,2 MB) es la librería de componentes de Ionic. Reducirla es otra investigación (ver pendientes). `aws` (137 KB) desaparece en la Fase 1.
 - Archivo local nuevo `.claude/launch.json` (configuración para que Claude levante `dev`/`preview`); está excluido de git en `.git/info/exclude`, no se sube.
+
+### Paso 0.10 — Corregir los 4 errores de cálculo
+- **Método:** primero se escribió una prueba por cada error y se comprobó que **fallaba** (4 fallas, por exactamente los motivos esperados); después se corrigió el código y se comprobó que pasa. Así la prueba demuestra el error y queda vigilando que no vuelva.
+
+| # | Función | Antes | Ahora | Dónde se nota en la app |
+|---|---|---|---|---|
+| 1 | `calculateProfitMargin` (Product.ts) | Costo $0 → `Infinity` | Devuelve 0 % | Formulario de producto: ya no muestra "Infinity%" |
+| 2 | `isOutOfStock` (Product.ts) | Stock −2 → "no agotado" | `stock <= 0` es agotado | Inventario: el producto pasa de "stock bajo" a "agotado" (rojo). Importante cuando se venda sin internet desde dos celulares |
+| 3 | `formatDebt` (Client.ts) | $999.999 → "$1000k" | "$1.0M" (desde $999.500) | Cartera de fiados |
+| 4 | `validateSaleData` (Sale.ts) | Sin lista de items → error de JavaScript | Devuelve "Debe agregar al menos un producto" | Formulario de venta |
+
+- Nuevo archivo de pruebas `tests/unit/models/client.spec.ts` (formato de deuda, deuda activa, cliente frecuente, id de cliente) y 5 pruebas más en producto y venta. Total: **33 pruebas**, todas pasan.
+- Decisión menor tomada por Claude (se puede cambiar): con costo $0 el margen se muestra como 0 % (no hay margen calculable). Al reescribir productos en la Fase 2 se puede mostrar "—" en su lugar.
+
+### Otros hallazgos de esta sesión (para más adelante)
+- Errores de ortografía en pantallas de entrada: "invetario", "Iniciar Seión", "constraseña", "Unete", "Gestion", "Correo electronico". Corregir al revisar textos de la UI.
+- `ionic` pesa 1,2 MB (librería de componentes); investigar si se puede reducir.
+- Siguen pendientes del Paso 0.8: actualizar `@vitejs/plugin-vue` y los datos de navegadores (`update-browserslist-db`).

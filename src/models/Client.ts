@@ -85,7 +85,8 @@ export function hasActiveDebt(client: Client): boolean {
  */
 export function formatDebt(amount: number): string {
     if (amount <= 0) return 'Al día ✓';
-    if (amount >= 1000000) return `$${(amount / 1000000).toFixed(1)}M`;
+    // Desde 999.500 se usa "M": en "k" se redondearía a "$1000k"
+    if (amount >= 999500) return `$${(amount / 1000000).toFixed(1)}M`;
     if (amount >= 1000) return `$${(amount / 1000).toFixed(0)}k`;
     return `$${amount.toLocaleString('es-CO')}`;
 }

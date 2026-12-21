@@ -40,6 +40,12 @@ describe('precios y márgenes', () => {
     expect(calculateProfitMargin(4000, 6000)).toBe(50);
   });
 
+  test('margen con costo $0 devuelve 0 en vez de Infinity', () => {
+    // Error 1 (Fase 0.10): antes dividía por cero y devolvía Infinity
+    expect(calculateProfitMargin(0, 3500)).toBe(0);
+    expect(calculateProfitMargin(0, 0)).toBe(0);
+  });
+
   test('ganancia por unidad', () => {
     expect(calculateProfit(2500, 3500)).toBe(1000);
   });
@@ -55,6 +61,11 @@ describe('stock', () => {
   test('agotado cuando el stock es 0', () => {
     expect(isOutOfStock(productWith(0, 12))).toBe(true);
     expect(isOutOfStock(productWith(1, 12))).toBe(false);
+  });
+
+  test('agotado también cuando el stock quedó negativo', () => {
+    // Error 2 (Fase 0.10): con stock −2 decía "no agotado"
+    expect(isOutOfStock(productWith(-2, 12))).toBe(true);
   });
 });
 

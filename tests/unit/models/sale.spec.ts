@@ -9,6 +9,8 @@ import {
   hasPendingDebt,
   generateSaleNumber,
   createSaleItemFromProduct,
+  validateSaleData,
+  type CreateSaleData,
   type Sale,
   type SaleItem,
 } from '@/models/Sale';
@@ -65,6 +67,24 @@ describe('número de venta', () => {
 
   test('empieza en V-0001 si no hay número previo válido', () => {
     expect(generateSaleNumber('')).toBe('V-0001');
+  });
+});
+
+describe('validación de venta', () => {
+  test('venta sin lista de items devuelve error en vez de romperse', () => {
+    // Error 4 (Fase 0.10): antes lanzaba "Cannot read properties of undefined (reading 'forEach')"
+    const r = validateSaleData({ items: undefined, amountPaid: 0, customer: { name: 'Ana' } } as unknown as CreateSaleData);
+    expect(r.valid).toBe(false);
+    expect(r.errors).toContain('Debe agregar al menos un producto');
+  });
+
+  test('cantidad 0 no es válida', () => {
+    const r = validateSaleData({
+      items: [{ productId: 'p1', quantity: 0, unitPrice: 3500 }],
+      amountPaid: 0,
+      customer: { name: 'Ana' },
+    } as unknown as CreateSaleData);
+    expect(r.errors).toContain('La cantidad del producto 1 debe ser mayor a 0');
   });
 });
 

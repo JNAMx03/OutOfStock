@@ -175,6 +175,8 @@ export function calculateSalePrice(purchasePrice: number, profitMargin: number):
  * Calcula el margen de ganancia basado en precios
  */
 export function calculateProfitMargin(purchasePrice: number, salePrice: number): number {
+    // Sin costo no hay margen calculable (sería dividir por cero → Infinity)
+    if (purchasePrice <= 0) return 0;
     return Math.round(((salePrice - purchasePrice) / purchasePrice) * 100);
 }
 
@@ -196,7 +198,8 @@ export function hasLowStock(product: Product): boolean {
  * Verifica si un producto está sin stock
  */
 export function isOutOfStock(product: Product): boolean {
-    return product.stock === 0;
+    // <= 0: si se vendió de más (ej. sin internet desde dos celulares) el stock puede quedar negativo
+    return product.stock <= 0;
 }
 
 /**

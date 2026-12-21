@@ -281,13 +281,14 @@ export function formatPrice(price: number, currency: string = '$'): string {
 export function validateSaleData(data: CreateSaleData): { valid: boolean; errors: string[] } {
     const errors: string[] = [];
     
-    // Validar items
-    if (!data.items || data.items.length === 0) {
+    // Validar items (si no viene la lista, se trata como vacía en vez de romperse)
+    const items = data.items ?? [];
+    if (items.length === 0) {
         errors.push('Debe agregar al menos un producto');
     }
-    
+
     // Validar cantidades
-    data.items.forEach((item, index) => {
+    items.forEach((item, index) => {
         if (item.quantity <= 0) {
             errors.push(`La cantidad del producto ${index + 1} debe ser mayor a 0`);
         }
