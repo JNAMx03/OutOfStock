@@ -9,7 +9,7 @@
 - [x] Confirmar decisión de backend (D4 en VISION.md) → Supabase
 - [x] 0.1 Documentación base: `CLAUDE.md`, `docs/` y bitácora
 - [x] 0.2 Corregir los 2 errores de lint en `SideMenu.vue`
-- [ ] 0.3 Configurar Vitest y escribir los primeros tests de `models/` (precios, márgenes, ventas)
+- [x] 0.3 Configurar Vitest y escribir los primeros tests de `models/` (precios, márgenes, ventas)
 - [ ] 0.4 Borrar archivos sin uso (3 vacíos, 2 páginas viejas, `.env` que Vite no carga)
 - [ ] 0.5 Identidad: appId `com.outofstock.app` y nombre OutOfStock
 - [ ] 0.6 Logs: no enviar `console.log` a producción; corregir `drop_console`

@@ -33,3 +33,17 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 ### Paso 0.2 — Errores de lint
 - `src/components/layout/SideMenu.vue`: se quitó la variable `router` (se creaba pero nunca se usaba) y la función `getStoreTypeIconName`, que solo la usaba una línea de la plantilla que estaba comentada; también se quitaron esa línea comentada y los imports que quedaron sobrando (`useRouter`, `getStoreTypeIcon`).
 - Resultado: `npm run lint` y `vue-tsc` sin errores. No cambia nada visible en la app.
+
+### Paso 0.3 — Pruebas unitarias (Vitest)
+- **Qué es:** una prueba unitaria es un pequeño programa que llama a una función con datos conocidos y verifica el resultado (ej. "6 cervezas a $3.500 = $21.000"). Si alguien rompe el cálculo, la prueba falla antes de que llegue al negocio.
+- Nuevo `vitest.config.ts`, separado de `vite.config.ts` para que las pruebas no carguen el plugin PWA ni la configuración de producción. Usa `jsdom` (un navegador simulado) para poder probar más adelante componentes y stores.
+- Se borró `tests/unit/example.spec.ts`: era la prueba de la plantilla de Ionic y buscaba un texto ("Ready to create an app?") en una página que no se usa.
+- 20 pruebas nuevas en `tests/unit/models/`:
+  - `product.spec.ts`: precio de venta desde costo + margen, margen, ganancia, stock bajo / agotado, formato `$3.500`, validación del formulario de producto.
+  - `sale.spec.ts`: subtotal, total con impuesto/descuento, ganancia por item y por venta, pagada vs. con deuda, consecutivo `V-0001`, item desde producto.
+- Nuevo comando `npm test` (corre todo una vez); `npm run test:unit` queda en modo vigilancia (se repite al guardar).
+- **Errores encontrados al probar casos límite** (no se corrigieron todavía; quedan para decidir con el dueño):
+  1. `calculateProfitMargin` con costo $0 devuelve `Infinity` (se rompe el % en pantalla).
+  2. `isOutOfStock` con stock negativo (ej. −2) dice "no agotado".
+  3. `formatDebt(999.999)` muestra "$1000k" en vez de "$1.0M".
+  4. `validateSaleData` se cae (error de JavaScript) si la venta llega sin lista de items, en vez de devolver "Debe agregar al menos un producto".

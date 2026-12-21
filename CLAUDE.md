@@ -15,13 +15,14 @@ npm run dev          # Vite dev server on port 5173 (host: true, reachable from 
 npm run build        # vue-tsc type-check, then vite build -> dist/
 npm run preview      # serve the production build
 npm run lint         # eslint .
-npm run test:unit    # vitest (watch mode); single file: npx vitest run tests/unit/example.spec.ts
+npm test             # vitest run, once (all of tests/unit/**/*.spec.ts)
+npm run test:unit    # vitest in watch mode; single file: npx vitest run tests/unit/models/sale.spec.ts
 npm run test:e2e     # cypress run (expects dev server at http://localhost:5173)
 npx cap sync         # copy dist/ into native platforms after a build
 ```
 
 Notes:
-- `vite.config.ts` has no `test` block (the old one is commented out at the top), so Vitest runs without `globals`/`jsdom` config; the only unit test (`tests/unit/example.spec.ts`) is the Ionic starter test and is stale. Add a `test: { environment: 'jsdom' }` config if you write component tests.
+- Vitest has its own `vitest.config.ts` (jsdom, `@` alias, no PWA plugin) — don't add a `test` block to `vite.config.ts`. Unit tests live in `tests/unit/**`, currently covering the pure functions in `src/models/`.
 - Path alias `@` → `src/`.
 
 ## Architecture
