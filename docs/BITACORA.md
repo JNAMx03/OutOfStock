@@ -56,3 +56,14 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 - **No se tocó** `src/.env.production`: es un archivo local tuyo que no está en git. Tampoco lo lee Vite; puedes borrarlo cuando quieras.
 - Se mantienen por ahora (vacíos, pero el plan de Supabase los reemplaza en la Fase 1): `services/api.ts`, `services/auth.service.ts`, `services/inventory.service.ts`, `stores/inventory.ts`.
 - Verificado: tipos, lint y pruebas sin errores.
+
+### Paso 0.5 — Identidad de la app
+| Dónde | Antes | Ahora | Para qué sirve |
+|---|---|---|---|
+| `capacitor.config.ts` → `appId` | `io.ionic.starter` | `com.outofstock.app` | Identificador único en Android/iOS (Play Store). Cambiarlo después de publicar crea "otra app" |
+| `vite.config.ts` → manifest PWA `name` / `short_name` | InventoryApp / Inventario | OutOfStock / OutOfStock | Nombre al instalar la PWA y bajo el ícono |
+| `vite.config.ts` → manifest `description` | "Gestión integral de inventarios multi-tienda" | "Inventario, ventas, fiados y caja para tu negocio" | Refleja el nuevo enfoque |
+| `index.html` → `<title>` y título iOS | Ionic App | OutOfStock | Pestaña del navegador y acceso directo en iPhone |
+| `index.html` → `lang` | `en` | `es` | Idioma de la página (traductor automático, lectores de pantalla) |
+- Corrección relacionada: la PWA pedía incluir `favicon.ico` y `apple-touch-icon.png`, que no existen en `public/`; ahora incluye `favicon.png`, que sí existe.
+- Pendiente para más adelante (no es de esta fase): diseñar un ícono propio; hoy se usan los de `public/icons/`.

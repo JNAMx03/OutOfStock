@@ -38,13 +38,13 @@ export default defineConfig({
       registerType: 'autoUpdate',
 
       // Archivos que se incluyen en el SW
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.png'],
 
       // Metadatos de la app (para instalar como PWA)
       manifest: {
-        name: 'InventoryApp',
-        short_name: 'Inventario',
-        description: 'Gestión integral de inventarios multi-tienda',
+        name: 'OutOfStock',
+        short_name: 'OutOfStock',
+        description: 'Inventario, ventas, fiados y caja para tu negocio',
         theme_color: '#3880ff',
         background_color: '#ffffff',
         display: 'standalone',
