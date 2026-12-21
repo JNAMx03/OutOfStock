@@ -185,6 +185,18 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 - **Error adicional que lo escondía (existía desde antes):** `stores/auth.ts` revisa `error.code`, pero Amplify v6 pone el tipo de error en `error.name`. Por eso la app siempre mostraba el mensaje genérico y nunca el motivo real. Se corrige al rehacer el login (Fase 1).
 - No se intentó iniciar sesión ni crear cuentas contra AWS desde Claude; el diagnóstico se hizo solo con las direcciones públicas del pool.
 
+### 2026-12-21 — Decisión: empezar una v2 desde cero
+- **Decisión del dueño:** en vez de seguir rehaciendo este proyecto por dentro, crear uno nuevo y limpio (**OutOfStock-v2**), con el **mismo stack** (Ionic + Vue + TypeScript + Pinia) y Supabase, **reutilizando a propósito** lo útil de la v1.
+- **Motivo:** casi todo lo que hay debajo de las pantallas (~6.300 líneas de stores, servicios y modelos) se iba a reemplazar igual (Supabase, stock por movimientos, presentaciones, modo sin internet), y convivir semanas con mezclas Amplify/Supabase y mock/real genera errores confusos como el del login.
+- **Plan acordado (pendiente de ejecutar):**
+  - **A.** Unir `fase-0-limpieza` a `main` y etiquetar `v1-final`.
+  - **B.** Mover todo a `D:\Projects\OutOfStock\OutOfStock-v1\` y crear `D:\Projects\OutOfStock\OutOfStock-v2\` (antes, cerrar VS Code y terminales que usen la carpeta).
+  - **C.** GitHub (lo hace el dueño, con guía): renombrar este repositorio a `OutOfStock-v1`, cambiar su descripción y archivarlo; crear `OutOfStock-v2` vacío (se recomienda público, por el portafolio).
+  - **D.** Fase 0 de la v2: proyecto nuevo con versiones actuales sin Amplify, lint, Vitest, TypeScript estricto, PWA, estructura `models/ db/ sync/ services/ stores/ views/`, GitHub Actions (lint + pruebas + build automáticos), docs adaptados de la v1, `CLAUDE.md`, `README.md`, `.env.example`.
+  - **E.** Crear el proyecto en Supabase con una guía paso a paso (inicio de la Fase 1).
+  - **Extra:** borrar los recursos de AWS que queden (DynamoDB, Pinpoint, identity pool), definir la licencia y preparar un README con capturas.
+- **Qué se reutiliza de la v1:** `docs/` (actualizados), las funciones de `models/` con sus pruebas, el tema visual (`theme/variables.css`), la idea de `cache.service.ts`, la configuración de la PWA y las pantallas como referencia de diseño.
+
 ### Estado al cierre de la Fase 0
 - Rama `fase-0-limpieza`, todo subido a GitHub. `npm run lint` 0 errores · `npm test` 33/33 · `npm run build` sin avisos de dependencias.
 - Falta: revisión del dueño ("Cómo revisar", arriba) y unir a `main`.
