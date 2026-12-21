@@ -12,7 +12,7 @@
 - [x] 0.3 Configurar Vitest y escribir los primeros tests de `models/` (precios, márgenes, ventas)
 - [x] 0.4 Borrar archivos sin uso (3 vacíos, 2 páginas viejas, `.env` que Vite no carga)
 - [x] 0.5 Identidad: appId `com.outofstock.app` y nombre OutOfStock
-- [ ] 0.6 Logs: no enviar `console.log` a producción; corregir `drop_console`
+- [x] 0.6 Logs: no enviar `console.log` a producción; corregir `drop_console`
 - [ ] 0.7 Interruptores de funciones (`src/config/features.ts`): ocultar multi-tienda e invitaciones
 - [ ] 0.8 Verificación final: lint, tipos, tests y build sin errores
 

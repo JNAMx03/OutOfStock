@@ -30,7 +30,18 @@ import vue from '@vitejs/plugin-vue';
 import path from 'path';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // ============================================
+  // LOGS EN PRODUCCIÓN
+  // Al hacer build se eliminan console.log / info / debug (mensajes de
+  // depuración) y los `debugger`. Se CONSERVAN console.warn y console.error
+  // para poder diagnosticar fallas reales en el celular.
+  // En `npm run dev` no se elimina nada.
+  // ============================================
+  esbuild: command === 'build'
+    ? { pure: ['console.log', 'console.info', 'console.debug'], drop: ['debugger'] }
+    : {},
+
   plugins: [
     vue(),
     VitePWA({
@@ -159,13 +170,6 @@ export default defineConfig({
         },
       },
     },
-    // Eliminar console.log y debugger en producción
-    terserOptions: {
-      compress: {
-        drop_console: true,    // Elimina console.log
-        drop_debugger: true,   // Elimina debugger
-      },
-    },
 
     // ============================================
     // LÍMITE DE ADVERTENCIA DE CHUNK
@@ -217,4 +221,4 @@ export default defineConfig({
     port: 5173,
     host: true, // Permite acceso desde la red local (ej: pruebas en celular)
   },
-});
+}));

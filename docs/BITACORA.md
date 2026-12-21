@@ -67,3 +67,11 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 | `index.html` → `lang` | `en` | `es` | Idioma de la página (traductor automático, lectores de pantalla) |
 - Corrección relacionada: la PWA pedía incluir `favicon.ico` y `apple-touch-icon.png`, que no existen en `public/`; ahora incluye `favicon.png`, que sí existe.
 - Pendiente para más adelante (no es de esta fase): diseñar un ícono propio; hoy se usan los de `public/icons/`.
+
+### Paso 0.6 — Logs de depuración en producción
+- **Problema:** `vite.config.ts` tenía `terserOptions.drop_console` para quitar los `console.log` al compilar, pero nunca funcionó: el proyecto minifica con esbuild (y usa Vite 8, que compila con Rolldown), no con terser. Medido en el build: **65 `console.log` llegaban a producción**, incluidos mensajes internos como "📦 Cargando productos frescos…".
+- **Solución:** en `vite.config.ts`, solo al hacer `build`, se marcan `console.log`, `console.info` y `console.debug` como eliminables y se quitan los `debugger`. Se **conservan** `console.warn` y `console.error` (79) a propósito: si algo falla en el celular de un vendedor, esos mensajes son la única pista. En `npm run dev` se siguen viendo todos los logs.
+- Resultado medido: 0 `console.log` propios en el build (queda 1 dentro de la librería Ionicons, que no controlamos).
+- `src/services/stores.services.ts`: se quitaron 3 `console.log` que imprimían la configuración de AWS al cargar la app, junto con las constantes y el import de `aws-amplify/api` que solo existían para esos logs.
+- No se borraron los otros ~140 `console.*` del código: en desarrollo son útiles y en producción ya no salen. Se irán limpiando al reescribir cada módulo en las fases siguientes.
+- **Nota técnica:** Vite 8 marca la opción `esbuild` como "deprecated" (en el futuro se reemplaza por `oxc`). Funciona hoy; cuando se actualice Vite habrá que pasarla a la opción equivalente de oxc. El aviso `transformWithEsbuild is deprecated` que aparece al compilar ya existía antes: viene de `@vitejs/plugin-vue` 4, que es viejo para Vite 8 (actualizarlo queda como tarea aparte).

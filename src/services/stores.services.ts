@@ -1,9 +1,8 @@
-// 📌 SERVICIO DE TIENDAS - Maneja todas las operaciones con DynamoDB
+// 📌 SERVICIO DE TIENDAS - Operaciones de tiendas (hoy mock; Supabase en Fase 1)
 
 // ============================================
 // IMPORTS
 // ============================================
-import { get, post, put, del } from 'aws-amplify/api';
 import type { Store, CreateStoreData, UpdateStoreData } from '@/models/Store';
 import { createDefaultInventorySettings } from '@/models/Store';
 
@@ -11,14 +10,8 @@ import { createDefaultInventorySettings } from '@/models/Store';
 // CONFIGURACIÓN
 // ============================================
 
-// Nombre de la API en DynamoDB
-const API_NAME = 'inventoryDB';
-const TABLE_NAME = 'Stores';
-
-// Debug: Verificar configuración, eliminar en producción***
-console.log('API_NAME:', API_NAME);
-console.log('TABLE_NAME:', TABLE_NAME);
-console.log('api', get, post, put, del);
+// Por ahora este servicio trabaja con datos de prueba (mock).
+// En la Fase 1 se reemplaza por llamadas a Supabase (ver docs/ARQUITECTURA.md).
 
 // ============================================
 // SERVICIO DE TIENDAS
