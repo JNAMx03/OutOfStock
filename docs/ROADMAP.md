@@ -14,7 +14,9 @@
 - [x] 0.5 Identidad: appId `com.outofstock.app` y nombre OutOfStock
 - [x] 0.6 Logs: no enviar `console.log` a producción; corregir `drop_console`
 - [x] 0.7 Interruptores de funciones (`src/config/features.ts`): ocultar multi-tienda e invitaciones
-- [ ] 0.8 Verificación final: lint, tipos, tests y build sin errores
+- [x] 0.8 Verificación final: lint, tipos, tests y build sin errores
+- [ ] Revisión del dueño y unir la rama a `main`
+- [ ] Decidir los pendientes encontrados (ver BITACORA, "Pendientes encontrados para discutir")
 
 ## Fase 1 — Backend, cuentas y roles *(1–2 semanas)*
 - [ ] Crear proyecto en Supabase y `.env.local` con URL + anon key

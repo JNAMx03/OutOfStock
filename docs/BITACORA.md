@@ -85,3 +85,27 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 - **Decisión sobre la marcha:** al principio también se ocultaba el botón "Crear tienda" del menú lateral, pero se revirtió. Ese botón solo aparece cuando **no hay ninguna tienda** (es para crear la primera, no para tener varias) y además todavía no hace nada (solo escribe un log). La creación de la primera tienda se resuelve en la Fase 1: el registro crea el negocio y su tienda automáticamente.
 - Con `multiStore` apagado la app usa la primera tienda de la lista (como ya hacía `stores.ts` cuando no había una tienda elegida).
 - Verificado: lint, tipos, pruebas y build sin errores. **No se pudo probar en pantalla**: entrar a la app requiere una cuenta real de Cognito. Queda pendiente que el dueño lo revise (ver "Cómo revisar" al final de la fase).
+
+### Paso 0.8 — Verificación final
+| Comando | Resultado |
+|---|---|
+| `npm run lint` | 0 errores (antes: 2) |
+| `npm test` | 20 pruebas, todas pasan (antes: 1 prueba desactualizada) |
+| `npm run build` (incluye revisión de tipos) | Compila sin errores |
+
+### Resumen de la Fase 0
+- 8 commits en la rama `fase-0-limpieza`, uno por paso.
+- **No cambia cómo funciona la app**, salvo: nombre "OutOfStock" en el navegador/PWA, y ya no aparecen el selector de tienda, "Mis Tiendas" ni "Personal".
+
+### Cómo revisar
+1. `npm run dev`, entrar con tu cuenta y confirmar: en **Inicio** no aparece "Tienda actual"; en **Más** no aparecen "Mis Tiendas" ni "Personal"; la pestaña del navegador dice "OutOfStock".
+2. Escribir a mano `http://localhost:5173/staff` → debe llevarte al Inicio.
+3. `npm test` → 20 pruebas en verde.
+4. Si todo está bien, se une la rama a `main`.
+
+### Pendientes encontrados para discutir (no se tocaron)
+1. **Rendimiento — todo el código en un solo archivo de 1,4 MB.** La regla `manualChunks` de `vite.config.ts` manda a `vue-core` cualquier archivo cuya ruta contenga "vue", y **todas las páginas son `.vue`**. Resultado: la carga diferida de páginas del router no sirve y el celular descarga todo de una vez. Con internet inestable esto pesa. Arreglo propuesto: comparar con `node_modules/` en la regla (solo librerías) — cambio pequeño, pero conviene medir antes y después.
+2. **Los 4 errores de cálculo** del Paso 0.3 (margen con costo $0, stock negativo, "$1000k", validación de venta sin items). Opción A: corregirlos ya con su prueba; opción B: dejarlos para la Fase 2, donde se reescriben productos y ventas.
+3. **`@vitejs/plugin-vue` 4** es viejo para Vite 8 (aviso `transformWithEsbuild is deprecated`). Actualizar a la versión actual.
+4. **Datos de navegadores desactualizados** (`caniuse-lite`, aviso de Browserslist al compilar): `npx update-browserslist-db@latest`.
+5. `src/.env.production` (archivo local tuyo) no lo usa nadie; puedes borrarlo.
