@@ -47,3 +47,12 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
   2. `isOutOfStock` con stock negativo (ej. −2) dice "no agotado".
   3. `formatDebt(999.999)` muestra "$1000k" en vez de "$1.0M".
   4. `validateSaleData` se cae (error de JavaScript) si la venta llega sin lista de items, en vez de devolver "Debe agregar al menos un producto".
+
+### Paso 0.4 — Archivos sin uso
+- Borrados (se pueden recuperar desde el historial de git si hicieran falta):
+  - `src/components/layout/TopBar.vue`, `src/utils/formatters.ts`, `src/utils/validators.ts` — estaban vacíos.
+  - `src/views/HomePage.vue` (página de la plantilla de Ionic) y `src/views/DashboardPage.vue` (versión vieja del inicio, reemplazada por `views/tabs/DashboardTabPage.vue`) — ninguna ruta las usaba.
+  - `src/.env.development` — Vite no lo leía (busca los `.env` en la raíz) y ningún código usaba sus variables.
+- **No se tocó** `src/.env.production`: es un archivo local tuyo que no está en git. Tampoco lo lee Vite; puedes borrarlo cuando quieras.
+- Se mantienen por ahora (vacíos, pero el plan de Supabase los reemplaza en la Fase 1): `services/api.ts`, `services/auth.service.ts`, `services/inventory.service.ts`, `stores/inventory.ts`.
+- Verificado: tipos, lint y pruebas sin errores.
