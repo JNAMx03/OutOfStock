@@ -29,7 +29,6 @@
                         {{  getStoreStatusName(currentStore.status) }}
                     </ion-badge>
                     <p class="store-type">
-                        <!-- <ion-icon :icon="getStoreTypeIconName(currentStore.type)"></ion-icon> -->
                         {{  getStoreTypeName(currentStore.type) }}
                     </p>
                 </div>
@@ -124,7 +123,6 @@
 
 <script setup lang="ts">
     import { computed } from 'vue';
-    import { useRouter } from 'vue-router';
     import {
         IonMenu,
         IonHeader,
@@ -154,7 +152,6 @@
     import { useStoresStore } from '@/stores/stores';
     import { 
         getStoreTypeName,
-        getStoreTypeIcon,
         getStoreStatusName,
         getStoreStatusColor,
         formatAddress,
@@ -163,7 +160,6 @@
     // ============================================
     // COMPOSABLES
     // ============================================
-    const router = useRouter();
     const authStore = useAuthStore();
     const storesStore = useStoresStore();
 
@@ -178,13 +174,6 @@
     // ============================================
     // FUNCIONES
     // ============================================
-
-    /**
-     * Obtiene el nombre del icono del tipo de tienda
-     */
-    function getStoreTypeIconName(type: string): string {
-        return getStoreTypeIcon(type as any);
-    }
 
     /**
      * Navega a editar tienda

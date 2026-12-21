@@ -29,3 +29,7 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 ### Paso 0.1 — Documentación base
 - Se agregan `CLAUDE.md` (guía para Claude Code) y `docs/` con `VISION.md`, `ARQUITECTURA.md`, `ROADMAP.md` y esta bitácora.
 - Antes, en conversaciones del 2026-12-02 al 2026-12-20: se analizó el proyecto, se hicieron dos rondas de preguntas sobre el negocio y se eligió **Supabase** como backend (decisión D4).
+
+### Paso 0.2 — Errores de lint
+- `src/components/layout/SideMenu.vue`: se quitó la variable `router` (se creaba pero nunca se usaba) y la función `getStoreTypeIconName`, que solo la usaba una línea de la plantilla que estaba comentada; también se quitaron esa línea comentada y los imports que quedaron sobrando (`useRouter`, `getStoreTypeIcon`).
+- Resultado: `npm run lint` y `vue-tsc` sin errores. No cambia nada visible en la app.
