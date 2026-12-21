@@ -2,6 +2,7 @@
 // IMPORTS
 // ============================================
 import { useAuthStore } from '@/stores/auth';
+import { isFeatureEnabled, type FeatureName } from '@/config/features';
 import { createRouter, createWebHistory } from '@ionic/vue-router';
 import { RouteRecordRaw } from 'vue-router';
 
@@ -106,7 +107,7 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: '/staff',
         component: () => import('@/views/staff/StaffPage.vue'),
-        meta: { requiresAuth: true },
+        meta: { requiresAuth: true, feature: 'staffInvites' },
       },
     ],
   },
@@ -127,6 +128,7 @@ const routes: Array<RouteRecordRaw> = [
     meta: {
       requiresAuth: true,
       roles: ['owner'], // Solo el dueño puede gestionar tiendas
+      feature: 'multiStore', // Oculta mientras la función multi-tienda esté apagada
     },
   },
   {
@@ -226,6 +228,17 @@ router.beforeEach(async (to, from, next)=>{
       next({name: 'Dashboard'});
       return;
     }
+  }
+
+  // ==========================================
+  // 3b. VERIFICAR INTERRUPTORES DE FUNCIONES
+  // ==========================================
+  // Si la ruta pertenece a una función apagada en src/config/features.ts
+  // (ej. multi-tienda), se manda al Inicio aunque escriban la URL a mano.
+  const feature = to.meta.feature as FeatureName | undefined;
+  if (feature && !isFeatureEnabled(feature)) {
+    next({ name: 'Dashboard' });
+    return;
   }
 
   // ==========================================

@@ -75,3 +75,13 @@ Rama: `fase-0-limpieza` (se une a `main` cuando el dueño la revise y apruebe).
 - `src/services/stores.services.ts`: se quitaron 3 `console.log` que imprimían la configuración de AWS al cargar la app, junto con las constantes y el import de `aws-amplify/api` que solo existían para esos logs.
 - No se borraron los otros ~140 `console.*` del código: en desarrollo son útiles y en producción ya no salen. Se irán limpiando al reescribir cada módulo en las fases siguientes.
 - **Nota técnica:** Vite 8 marca la opción `esbuild` como "deprecated" (en el futuro se reemplaza por `oxc`). Funciona hoy; cuando se actualice Vite habrá que pasarla a la opción equivalente de oxc. El aviso `transformWithEsbuild is deprecated` que aparece al compilar ya existía antes: viene de `@vitejs/plugin-vue` 4, que es viejo para Vite 8 (actualizarlo queda como tarea aparte).
+
+### Paso 0.7 — Interruptores de funciones
+- **Qué es:** un "feature flag" es un valor `true`/`false` que decide si una parte de la app se muestra. Así ocultamos lo de "gran tienda" **sin borrar código**: para reactivarlo basta cambiar un valor.
+- Nuevo archivo `src/config/features.ts` con dos interruptores, ambos en `false`:
+  - `multiStore` (varias tiendas) oculta: el selector "Tienda actual" del Inicio (`DashboardTabPage.vue`), la opción "Mis Tiendas" de Más (`MoreTabPage.vue`) y la ruta `/stores-management`.
+  - `staffInvites` (personal por invitación) oculta: la opción "Personal" de Más y la ruta `/staff`.
+- `src/router/index.ts`: las rutas tienen ahora `meta.feature`; si la función está apagada, el guardia de navegación manda al Inicio aunque alguien escriba la URL a mano o la tenga guardada.
+- **Decisión sobre la marcha:** al principio también se ocultaba el botón "Crear tienda" del menú lateral, pero se revirtió. Ese botón solo aparece cuando **no hay ninguna tienda** (es para crear la primera, no para tener varias) y además todavía no hace nada (solo escribe un log). La creación de la primera tienda se resuelve en la Fase 1: el registro crea el negocio y su tienda automáticamente.
+- Con `multiStore` apagado la app usa la primera tienda de la lista (como ya hacía `stores.ts` cuando no había una tienda elegida).
+- Verificado: lint, tipos, pruebas y build sin errores. **No se pudo probar en pantalla**: entrar a la app requiere una cuenta real de Cognito. Queda pendiente que el dueño lo revise (ver "Cómo revisar" al final de la fase).

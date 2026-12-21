@@ -32,8 +32,8 @@
                 <p class="subtitle">{{  getGreeting() }}</p>
             </div>
 
-            <!-- Selector de tienda (si tiene múltiples) -->
-            <ion-card v-if="hasMultipleStores" class="store-selector-card">
+            <!-- Selector de tienda (si tiene múltiples y la función multi-tienda está activa) -->
+            <ion-card v-if="features.multiStore && hasMultipleStores" class="store-selector-card">
                 <ion-card-content>
                     <ion-item lines="none">
                         <ion-label>Tienda actual: </ion-label>
@@ -149,6 +149,7 @@
 
     import { useAuthStore } from '@/stores/auth';
     import { useStoresStore } from '@/stores/stores';
+    import { features } from '@/config/features';
     import { useProductsStore } from '@/stores/products';
     import { useSalesStore } from '@/stores/sales';
     import { useNotificationsStore } from '@/stores/notifications';

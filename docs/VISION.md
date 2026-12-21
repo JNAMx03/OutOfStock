@@ -36,6 +36,8 @@ OutOfStock nació para controlar el inventario de un negocio propio de venta de 
 
 ## Lo que se congela (no se borra, se oculta o se pospone)
 
+Lo que está oculto se controla con los interruptores de `src/config/features.ts` (`multiStore`, `staffInvites`).
+
 - Gestión de varias tiendas en la UI (el modelo de datos sí conserva `storeId`, con una tienda por defecto).
 - Invitaciones de personal por email → reemplazar por "el dueño crea la cuenta del vendedor" o un código de invitación.
 - Preferencias avanzadas de notificaciones → solo alertas de stock bajo y de fiados vencidos.

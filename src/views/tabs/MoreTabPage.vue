@@ -29,12 +29,12 @@
                     <ion-label>Gestión</ion-label>
                 </ion-list-header>
 
-                <ion-item button @click="goToStoresManagement" v-if="isOwner">
+                <ion-item button @click="goToStoresManagement" v-if="isOwner && features.multiStore">
                     <ion-icon :icon="storefrontOutline" slot="start"></ion-icon>
                     <ion-label>Mis Tiendas</ion-label>
                 </ion-item>
 
-                <ion-item button detail v-if="isOwner || isAdmin" @click="router.push('/staff')">
+                <ion-item button detail v-if="(isOwner || isAdmin) && features.staffInvites" @click="router.push('/staff')">
                     <ion-icon :icon="peopleOutline" slot="start" color="primary"></ion-icon>
                     <ion-label>
                         <h3>Personal</h3>
@@ -131,6 +131,7 @@
     import { useClientsStore } from '@/stores/clients';
     import { useStoresStore } from '@/stores/stores';
     import { useStaffStore } from '@/stores/staff';
+    import { features } from '@/config/features';
 
     const router = useRouter();
     const authStore = useAuthStore();

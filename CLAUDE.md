@@ -35,6 +35,8 @@ Notes:
 
 **Multi-store context:** `useStoresStore().currentStoreId` (persisted in `localStorage`) scopes products, sales, notifications, staff, etc. Most entities carry a `storeId`. `staff` persists to `localStorage` rather than IndexedDB. `clients` and `financials` are derived from `sales` and hold no persisted data of their own.
 
+**Feature flags:** `src/config/features.ts` (`multiStore`, `staffInvites`, both `false`) hides "big store" UI without deleting code. Templates check `features.x`; routes declare `meta.feature` and the router guard redirects to Dashboard when the flag is off. Gate any new multi-store/invite UI behind these flags.
+
 **Cross-store side effects:** stores call each other directly (e.g. `sales` updates stock via `products`; `products`/`sales` emit alerts via `notifications`).
 
 **Routing & roles** (`src/router/index.ts`): main app lives under `/tabs/*` (`TabsLayout.vue` with dashboard / inventory / sales / financials / more). Routes use `meta.requiresAuth` and `meta.roles` (`owner | admin | seller`); the global `beforeEach` guard calls `authStore.checkSession()` once, redirects unauthenticated users to `/login?redirect=…`, sends unauthorized roles to `Dashboard`, and bounces logged-in users away from public auth pages. Role is currently hard-coded to `owner` at sign-in.
